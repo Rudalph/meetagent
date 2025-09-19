@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Avatar Speak</title>
+</head>
+<body>
+    <h2>AI Avatar Demo</h2>
+    <input type="text" id="textInput" placeholder="Type text here" style="width:300px"/>
+    <button onclick="submitText()">Submit</button>
+
+    <div style="margin-top:20px;">
+        <img id="avatar" src="avatar.png" width="300"/>
+        <audio id="audio" controls></audio>
+    </div>
+
+    <script>
+    async function submitText() {
+        const text = document.getElementById('textInput').value;
+        const res = await fetch('http://127.0.0.1:5000/api/speak', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        const audio = document.getElementById('audio');
+        audio.src = `http://127.0.0.1:5000${data.audio_url}`;
+        audio.play();
+
+        // Optional: Trigger lip-sync animation here if integrated with Wav2Lip
+    }
+    </script>
+</body>
+</html>
